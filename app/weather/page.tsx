@@ -47,7 +47,7 @@ export default function WeatherPage() {
       <main className="weather-main">
         <section className="weather-hero shell" aria-labelledby="weather-title">
           <div>
-            <p className="eyebrow">12 / API integration</p>
+            <p className="eyebrow">05 / API integration</p>
             <h1 id="weather-title">
               Weather <em>&amp; Maps</em> API Lab
             </h1>

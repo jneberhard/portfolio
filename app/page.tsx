@@ -70,6 +70,20 @@ const projects = [
   },
   {
     number: "05",
+    title: "Weather & Maps API Lab",
+    category: "API integration",
+    status: "Interactive demo",
+    description:
+      "An interactive Google Maps and Weather API project with city search, map-based location selection, unit switching, server-only credentials, typed responses, validation, rate limiting, and ten-minute caching.",
+    technologies: ["Next.js", "Google Maps", "REST APIs"],
+    href: "/weather",
+    repositoryHref: "https://github.com/jneberhard/portfolio",
+    favicon: "/project-icons/weather-api.svg",
+    featured: false,
+    caseStudySlug: "weather-maps-api",
+  },
+  {
+    number: "06",
     title: "The Feud",
     category: "Team game",
     status: "Live site",
@@ -83,7 +97,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "06",
+    number: "07",
     title: "Snake Garden (Game)",
     category: "Interactive experience",
     status: "Live site",
@@ -97,7 +111,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "07",
+    number: "08",
     title: "Connect Four",
     category: ".NET game",
     status: "Live site",
@@ -111,7 +125,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "08",
+    number: "09",
     title: "Music Info US",
     category: "Music discovery",
     status: "Live site",
@@ -125,7 +139,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "09",
+    number: "10",
     title: "Data Analysis",
     category: "Python & data",
     status: "Live site",
@@ -139,7 +153,7 @@ const projects = [
     caseStudySlug: "loanlens-data-analysis",
   },
   {
-    number: "10",
+    number: "11",
     title: "Cloud Databases",
     category: "Cloud data catalog",
     status: "Live site",
@@ -153,7 +167,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "11",
+    number: "12",
     title: "WorkSync",
     category: "Team operations platform",
     status: "Live site",
@@ -166,20 +180,6 @@ const projects = [
     featured: false,
     demoAccess: true,
     caseStudySlug: "worksync",
-  },
-  {
-    number: "12",
-    title: "Weather & Maps API Lab",
-    category: "API integration",
-    status: "Interactive demo",
-    description:
-      "An interactive Google Maps and Weather API project with city search, map-based location selection, unit switching, server-only credentials, typed responses, validation, rate limiting, and ten-minute caching.",
-    technologies: ["Next.js", "Google Maps", "REST APIs"],
-    href: "/weather",
-    repositoryHref: "https://github.com/jneberhard/portfolio",
-    favicon: "/project-icons/weather-api.svg",
-    featured: false,
-    caseStudySlug: null,
   },
 ];
 

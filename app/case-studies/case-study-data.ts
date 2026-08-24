@@ -147,8 +147,56 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "weather-maps-api",
+    number: "05",
+    title: "Weather & Maps API Lab",
+    category: "Secure external API integration",
+    summary:
+      "An interactive location-based forecast that combines Google Maps, Geocoding, and Weather APIs behind a validated Next.js server boundary.",
+    liveHref: "/weather",
+    repositoryHref: "https://github.com/jneberhard/portfolio",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Google Maps JavaScript API",
+      "Google Weather API",
+      "Google Geocoding API",
+    ],
+    challenge:
+      "The experience needed to support both text searches and map-based selection without exposing private server credentials or turning the portfolio into an unrestricted proxy for billable Google API requests. It also needed to remain useful when configuration, location lookup, or an upstream service failed.",
+    approach:
+      "I separated browser mapping from server-side weather orchestration. A referrer-restricted browser key loads the interactive map, while a Next.js route validates location input and uses a private server key for geocoding and weather requests. The route then converts provider-specific responses into one typed result consumed by the interface.",
+    highlights: [
+      {
+        title: "Separated credentials",
+        description:
+          "Uses a browser-restricted key only for rendering Google Maps and keeps the Weather and Geocoding key inside the server route and deployment environment.",
+      },
+      {
+        title: "Two location workflows",
+        description:
+          "Supports city and region searches through forward geocoding while map clicks send validated coordinates and use reverse geocoding for a readable location label.",
+      },
+      {
+        title: "Defensive API boundary",
+        description:
+          "Checks request origin signals, coordinate ranges, query length, response fields, and trusted icon hosts before returning a normalized result to the browser.",
+      },
+      {
+        title: "Cost-aware resilience",
+        description:
+          "Runs independent weather calls concurrently, caches upstream data for ten minutes, limits repeated requests, applies timeouts, and presents clear fallback states.",
+      },
+    ],
+    outcomes: [
+      "Demonstrates secure integration of browser and server APIs in one responsive product experience.",
+      "Reduces duplicate billable requests through caching and lightweight rate limiting.",
+      "Keeps the interface independent of Google's raw response schema through a shared TypeScript contract.",
+    ],
+  },
+  {
     slug: "worksync",
-    number: "11",
+    number: "12",
     title: "WorkSync",
     category: "Tenant-isolated operations workspace",
     summary:
@@ -190,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "loanlens-data-analysis",
-    number: "09",
+    number: "10",
     title: "LoanLens Data Analysis",
     category: "Applied data analysis",
     summary:
