@@ -163,7 +163,7 @@ export const caseStudies: CaseStudy[] = [
       "Google Geocoding API",
     ],
     challenge:
-      "The experience needed to support both text searches and map-based selection without exposing private server credentials or turning the portfolio into an unrestricted proxy for billable Google API requests. It also needed to remain useful when configuration, location lookup, or an upstream service failed.",
+      "The experience needed to support permission-based current location, text searches, and map selection without exposing private server credentials or turning the portfolio into an unrestricted proxy for billable Google API requests. It also needed to remain useful when location permission, configuration, lookup, or an upstream service failed.",
     approach:
       "I separated browser mapping from server-side weather orchestration. A referrer-restricted browser key loads the interactive map, while a Next.js route validates location input and uses a private server key for geocoding and weather requests. The route then converts provider-specific responses into one typed result consumed by the interface.",
     highlights: [
@@ -173,9 +173,9 @@ export const caseStudies: CaseStudy[] = [
           "Uses a browser-restricted key only for rendering Google Maps and keeps the Weather and Geocoding key inside the server route and deployment environment.",
       },
       {
-        title: "Two location workflows",
+        title: "Flexible location workflows",
         description:
-          "Supports city and region searches through forward geocoding while map clicks send validated coordinates and use reverse geocoding for a readable location label.",
+          "Supports device location with browser permission, city searches through forward geocoding, and map clicks with validated coordinates and reverse-geocoded labels.",
       },
       {
         title: "Defensive API boundary",
@@ -195,8 +195,57 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "excel-combiner",
+    number: "06",
+    title: "Excel Combiner",
+    category: "Privacy-first spreadsheet automation",
+    summary:
+      "A browser-based utility that turns many Excel exports into one deduplicated, source-aware workbook without uploading business files to a server.",
+    liveHref: "https://excel-combiner-one.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/excel-combiner",
+    technologies: [
+      "JavaScript",
+      "SheetJS",
+      "HTML",
+      "CSS",
+      "Browser File APIs",
+      "Python / Pandas prototype",
+    ],
+    challenge:
+      "I needed to consolidate many similarly structured Excel files and remove repeated records. Doing that manually was slow and error-prone, but the result still needed to preserve where each unique row came from. Because spreadsheets may contain private operational data, uploading them to an application server would also create unnecessary privacy and storage concerns.",
+    approach:
+      "I first expressed the workflow in a Python and Pandas desktop script, then translated it into a deployable browser application. The web version reads selected .xlsx files with SheetJS, builds a union of their column headers, adds a Source File field, normalizes cell values, and constructs a comparison key from every business-data column. A Set identifies repeated rows while deliberately excluding Source File from the duplicate comparison.",
+    highlights: [
+      {
+        title: "Local-only processing",
+        description:
+          "Reads and writes workbooks inside the visitor's browser, so spreadsheet contents are never uploaded to Vercel or retained by an application backend.",
+      },
+      {
+        title: "Reliable deduplication",
+        description:
+          "Normalizes dates, blanks, and cell values before comparing complete rows, while excluding the generated Source File field so provenance does not hide true duplicates.",
+      },
+      {
+        title: "Source traceability",
+        description:
+          "Adds the originating filename to every retained record, allowing users to audit where combined data came from after the workbook is downloaded.",
+      },
+      {
+        title: "Practical file workflow",
+        description:
+          "Supports drag-and-drop, multi-file and folder selection, custom output names, processing summaries, and filters for Excel temporary files and previous combined outputs.",
+      },
+    ],
+    outcomes: [
+      "Replaces a repetitive manual spreadsheet workflow with a reusable browser tool.",
+      "Produces one clean workbook while preserving source-file context for each unique row.",
+      "Demonstrates client-side file processing, data normalization, duplicate detection, and privacy-conscious product design.",
+    ],
+  },
+  {
     slug: "worksync",
-    number: "12",
+    number: "13",
     title: "WorkSync",
     category: "Tenant-isolated operations workspace",
     summary:
@@ -238,7 +287,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "loanlens-data-analysis",
-    number: "10",
+    number: "11",
     title: "LoanLens Data Analysis",
     category: "Applied data analysis",
     summary:

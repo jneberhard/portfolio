@@ -74,7 +74,7 @@ const projects = [
     category: "API integration",
     status: "Interactive demo",
     description:
-      "An interactive Google Maps and Weather API project with city search, map-based location selection, unit switching, server-only credentials, typed responses, validation, rate limiting, and ten-minute caching.",
+      "An interactive Google Maps and Weather API project with permission-based current location, city search, map selection, today's hourly outlook, five-day forecasts, server-only credentials, validation, rate limiting, and caching.",
     technologies: ["Next.js", "Google Maps", "REST APIs"],
     href: "/weather",
     repositoryHref: "https://github.com/jneberhard/portfolio",
@@ -84,6 +84,20 @@ const projects = [
   },
   {
     number: "06",
+    title: "Excel Combiner",
+    category: "Spreadsheet automation",
+    status: "Live site",
+    description:
+      "A privacy-first browser utility that combines multiple .xlsx files, unifies their columns, records each row's source file, removes duplicates across the business data, and downloads one clean workbook without uploading files to a server.",
+    technologies: ["JavaScript", "SheetJS", "Excel automation"],
+    href: "https://excel-combiner-one.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/excel-combiner",
+    favicon: "/project-icons/excel-combiner.svg",
+    featured: false,
+    caseStudySlug: "excel-combiner",
+  },
+  {
+    number: "07",
     title: "The Feud",
     category: "Team game",
     status: "Live site",
@@ -97,7 +111,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "07",
+    number: "08",
     title: "Snake Garden (Game)",
     category: "Interactive experience",
     status: "Live site",
@@ -111,7 +125,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "08",
+    number: "09",
     title: "Connect Four",
     category: ".NET game",
     status: "Live site",
@@ -125,7 +139,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "09",
+    number: "10",
     title: "Music Info US",
     category: "Music discovery",
     status: "Live site",
@@ -139,7 +153,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "10",
+    number: "11",
     title: "Data Analysis",
     category: "Python & data",
     status: "Live site",
@@ -153,7 +167,7 @@ const projects = [
     caseStudySlug: "loanlens-data-analysis",
   },
   {
-    number: "11",
+    number: "12",
     title: "Cloud Databases",
     category: "Cloud data catalog",
     status: "Live site",
@@ -167,7 +181,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "12",
+    number: "13",
     title: "WorkSync",
     category: "Team operations platform",
     status: "Live site",
@@ -216,6 +230,9 @@ const skills = [
   "Google Maps Platform",
   "External API Integration",
   "Caching & Rate Limiting",
+  "SheetJS",
+  "Excel Automation",
+  "Client-Side File Processing",
 ];
 
 /** Main portfolio landing page: introduction, selected work, biography, and contact. */
@@ -281,7 +298,7 @@ export default function Home() {
         <section className="work shell" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Selected Works</h2>
-            <span className="count">12 projects / Full-stack &amp; beyond</span>
+            <span className="count">13 projects / Full-stack &amp; beyond</span>
           </div>
           <div className="projects">
             {/* Every project shares the same accessible card structure. Optional
@@ -304,20 +321,22 @@ export default function Home() {
                     </span>
                     <span>{project.status}</span>
                   </div>
-                  <div className="project-favicon" aria-hidden="true">
-                    {/* Remote project icons intentionally remain unoptimized because
-                        several source sites expose small favicon files dynamically. */}
-                    <Image
-                      src={project.favicon}
-                      alt=""
-                      width={64}
-                      height={64}
-                      unoptimized
-                      referrerPolicy="no-referrer"
-                    />
+                  <div className="project-heading">
+                    <div className="project-favicon" aria-hidden="true">
+                      {/* Remote project icons intentionally remain unoptimized because
+                          several source sites expose small favicon files dynamically. */}
+                      <Image
+                        src={project.favicon}
+                        alt=""
+                        width={64}
+                        height={64}
+                        unoptimized
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <h3>{project.title}</h3>
                   </div>
                   <div className="project-body">
-                    <h3>{project.title}</h3>
                     <p>{project.description}</p>
                   </div>
                   <div className="project-footer">

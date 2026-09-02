@@ -12,6 +12,16 @@ export type WeatherForecastDay = {
   precipitationChance: number;
 };
 
+/** One normalized hour from Google's forecast, limited to the current local day. */
+export type WeatherForecastHour = {
+  /** ISO timestamp marking the beginning of the forecast hour. */
+  time: string;
+  condition: string;
+  iconUrl: string;
+  temperature: number;
+  precipitationChance: number;
+};
+
 /**
  * Successful response contract returned by /api/weather.
  *
@@ -40,6 +50,7 @@ export type WeatherResult = {
     precipitationChance: number;
     uvIndex: number;
   };
+  hourlyForecast: WeatherForecastHour[];
   forecast: WeatherForecastDay[];
 };
 

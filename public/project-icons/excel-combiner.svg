@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Excel Combiner</title>
+  <rect width="64" height="64" rx="12" fill="#107c41"/>
+  <path d="M29 11h23a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H29z" fill="#fff" opacity=".96"/>
+  <path d="M35 19h15M35 27h15M35 35h15M35 43h15M42 17v29" fill="none" stroke="#9ccdb2" stroke-width="2"/>
+  <path d="M8 17.5 34 13v38L8 46.5z" fill="#0b5f32"/>
+  <path d="m15.5 25 4.5-.3 3 5.2 3.2-5.8 4.5-.4-5.1 8.2 5.4 8.4-4.7-.4-3.4-6-3.3 5.4-4.5-.4 5.2-7.6z" fill="#fff"/>
+</svg>

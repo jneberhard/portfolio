@@ -124,11 +124,27 @@ function observedTimeLabel(value: string, timeZone: string) {
   }).format(date)}`;
 }
 
+function hourlyTimeLabel(value: string, timeZone: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "Upcoming";
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    timeZone: timeZone || "UTC",
+  }).format(date);
+}
+
 type WeatherExperienceProps = {
   mapsApiKey: string;
   mapsConfigured: boolean;
   weatherConfigured: boolean;
 };
+
+type WeatherRequest =
+  | { type: "query"; query: string }
+  | { type: "coordinates"; lat: number; lng: number };
 
 export default function WeatherExperience({
   mapsApiKey,
@@ -145,7 +161,7 @@ export default function WeatherExperience({
   // Google Map or re-registering its click listener after every weather response.
   const weatherRef = useRef<WeatherResult | null>(null);
   const unitsRef = useRef<WeatherUnits>("IMPERIAL");
-  const [query, setQuery] = useState("Denver, Colorado");
+  const [query, setQuery] = useState("");
   const [units, setUnits] = useState<WeatherUnits>("IMPERIAL");
   const [weather, setWeather] = useState<WeatherResult | null>(null);
   const [loading, setLoading] = useState(weatherConfigured);
@@ -157,9 +173,7 @@ export default function WeatherExperience({
   const [mapError, setMapError] = useState(
     mapsConfigured ? "" : "Add the browser Maps key to activate the map.",
   );
-  const [lastRequest, setLastRequest] = useState<
-    { type: "query"; query: string } | { type: "coordinates"; lat: number; lng: number }
-  >({ type: "query", query: "Denver, Colorado" });
+  const [lastRequest, setLastRequest] = useState<WeatherRequest | null>(null);
 
   const updateMap = useCallback((result: WeatherResult) => {
     if (!mapRef.current || !markerRef.current) {
@@ -173,12 +187,7 @@ export default function WeatherExperience({
   }, []);
 
   const requestWeather = useCallback(
-    async (
-      request:
-        | { type: "query"; query: string }
-        | { type: "coordinates"; lat: number; lng: number },
-      requestedUnits: WeatherUnits,
-    ) => {
+    async (request: WeatherRequest, requestedUnits: WeatherUnits) => {
       if (!weatherConfigured) {
         setError("Add the Google server API key to activate live weather data.");
         return;
@@ -224,22 +233,60 @@ export default function WeatherExperience({
     [updateMap, weatherConfigured],
   );
 
+  const requestCurrentLocation = useCallback(() => {
+    if (!weatherConfigured) {
+      setError("Add the Google server API key to activate live weather data.");
+      return;
+    }
+
+    if (!("geolocation" in navigator)) {
+      setLoading(false);
+      setError(
+        "This browser cannot provide your location. Search for a city or select the map instead.",
+      );
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const selected: WeatherRequest = {
+          type: "coordinates",
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        };
+        setLastRequest(selected);
+        void requestWeather(selected, unitsRef.current);
+      },
+      () => {
+        setLoading(false);
+        setError(
+          "Location access was not available. Allow location access, search for a city, or select the map.",
+        );
+      },
+      {
+        enableHighAccuracy: false,
+        maximumAge: 10 * 60 * 1_000,
+        timeout: 10_000,
+      },
+    );
+  }, [requestWeather, weatherConfigured]);
+
   useEffect(() => {
     if (!weatherConfigured) {
       return;
     }
 
-    // Defer the initial request until after the first render. This also gives the user
-    // an immediate example forecast without requesting precise browser location.
+    // Defer the permission request until after the first render. The browser remains
+    // responsible for asking the visitor before sharing device coordinates.
     const timer = window.setTimeout(() => {
-      void requestWeather(
-        { type: "query", query: "Denver, Colorado" },
-        "IMPERIAL",
-      );
+      requestCurrentLocation();
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, [requestWeather, weatherConfigured]);
+  }, [requestCurrentLocation, weatherConfigured]);
 
   useEffect(() => {
     if (!mapsConfigured || !mapsApiKey || !mapElementRef.current) {
@@ -259,10 +306,10 @@ export default function WeatherExperience({
         const latestWeather = weatherRef.current;
         const center = latestWeather
           ? { lat: latestWeather.latitude, lng: latestWeather.longitude }
-          : { lat: 39.7392, lng: -104.9903 };
+          : { lat: 39.8283, lng: -98.5795 };
         const map = new google.maps.Map(mapElementRef.current, {
           center,
-          zoom: 8,
+          zoom: latestWeather ? 8 : 4,
           mapTypeControl: false,
           fullscreenControl: false,
           streetViewControl: false,
@@ -324,7 +371,9 @@ export default function WeatherExperience({
     // Re-run the last search so all displayed measurements change together.
     setUnits(nextUnits);
     unitsRef.current = nextUnits;
-    void requestWeather(lastRequest, nextUnits);
+    if (lastRequest) {
+      void requestWeather(lastRequest, nextUnits);
+    }
   }
 
   return (
@@ -340,7 +389,7 @@ export default function WeatherExperience({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Denver, Colorado"
+              placeholder="City, state, or country"
               maxLength={120}
               autoComplete="off"
             />
@@ -349,6 +398,16 @@ export default function WeatherExperience({
             </button>
           </div>
         </form>
+
+        <button
+          className="weather-location-button"
+          type="button"
+          onClick={requestCurrentLocation}
+          disabled={loading || !weatherConfigured}
+        >
+          <span aria-hidden="true">◎</span>
+          Use my current location
+        </button>
 
         <div className="weather-unit-toggle" aria-label="Temperature units">
           <button
@@ -370,8 +429,8 @@ export default function WeatherExperience({
         </div>
 
         <p className="weather-instruction">
-          Search for a location or select a point on the map. Precise browser
-          location is never requested.
+          With your permission, the page uses your device location for the
+          forecast. You can also search or select a point on the map.
         </p>
 
         <div className="weather-architecture" aria-label="API architecture">
@@ -475,6 +534,38 @@ export default function WeatherExperience({
                 </div>
               </dl>
             </div>
+
+            {weather.hourlyForecast?.length ? (
+              <div className="weather-hourly">
+                <div className="weather-forecast-heading">
+                  <p className="eyebrow">Today by hour</p>
+                  <span>{weather.location}</span>
+                </div>
+                <div className="weather-hourly-grid">
+                  {weather.hourlyForecast.map((hour, index) => (
+                    <article key={hour.time}>
+                      <p>{index === 0 ? "Now" : hourlyTimeLabel(hour.time, weather.timeZone)}</p>
+                      {hour.iconUrl ? (
+                        <Image
+                          src={hour.iconUrl}
+                          alt=""
+                          width={54}
+                          height={54}
+                          unoptimized
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : null}
+                      <strong>
+                        {Math.round(hour.temperature)}
+                        {weather.temperatureSymbol}
+                      </strong>
+                      <span>{hour.condition}</span>
+                      <small>{hour.precipitationChance}% precipitation</small>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             <div className="weather-forecast">
               <div className="weather-forecast-heading">

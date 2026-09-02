@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import type {
   WeatherForecastDay,
+  WeatherForecastHour,
   WeatherResult,
   WeatherUnits,
 } from "../../weather/weather-types";
@@ -60,6 +61,24 @@ type GoogleForecastDay = {
 
 type GoogleDailyForecast = {
   forecastDays?: GoogleForecastDay[];
+  timeZone?: { id?: string };
+};
+
+type GoogleForecastHour = {
+  interval?: { startTime?: string; endTime?: string };
+  displayDateTime?: {
+    year?: number;
+    month?: number;
+    day?: number;
+    hours?: number;
+  };
+  weatherCondition?: GoogleWeatherCondition;
+  temperature?: GoogleTemperature;
+  precipitation?: { probability?: { percent?: number } };
+};
+
+type GoogleHourlyForecast = {
+  forecastHours?: GoogleForecastHour[];
   timeZone?: { id?: string };
 };
 
@@ -300,6 +319,49 @@ function buildForecast(data: GoogleDailyForecast) {
     .filter((day): day is WeatherForecastDay => day !== null);
 }
 
+function buildHourlyForecast(data: GoogleHourlyForecast) {
+  const hours = data.forecastHours || [];
+  const firstDate = hours[0]?.displayDateTime;
+
+  if (!firstDate?.year || !firstDate.month || !firstDate.day) {
+    return [];
+  }
+
+  // Google starts with the current hour. Keep only entries that share its local
+  // calendar date so the client receives the remaining hours for "Today."
+  return hours
+    .filter(
+      (hour) =>
+        hour.displayDateTime?.year === firstDate.year &&
+        hour.displayDateTime?.month === firstDate.month &&
+        hour.displayDateTime?.day === firstDate.day,
+    )
+    .map<WeatherForecastHour | null>((hour) => {
+      const time = hour.interval?.startTime;
+      const temperature = hour.temperature?.degrees;
+      const condition = hour.weatherCondition;
+
+      if (
+        !time ||
+        typeof temperature !== "number" ||
+        !condition?.description?.text
+      ) {
+        return null;
+      }
+
+      return {
+        time,
+        condition: condition.description.text,
+        iconUrl: iconUrl(condition),
+        temperature: rounded(temperature),
+        precipitationChance: Math.round(
+          numberOr(hour.precipitation?.probability?.percent),
+        ),
+      };
+    })
+    .filter((hour): hour is WeatherForecastHour => hour !== null);
+}
+
 /** Coordinates geocoding and weather calls, then returns a stable WeatherResult. */
 export async function GET(request: Request) {
   if (!isTrustedRequest(request)) {
@@ -360,6 +422,12 @@ export async function GET(request: Request) {
     const currentUrl = new URL(
       `https://weather.googleapis.com/v1/currentConditions:lookup?${commonParameters}`,
     );
+    const hourlyParameters = new URLSearchParams(commonParameters);
+    hourlyParameters.set("hours", "24");
+    hourlyParameters.set("pageSize", "24");
+    const hourlyUrl = new URL(
+      `https://weather.googleapis.com/v1/forecast/hours:lookup?${hourlyParameters}`,
+    );
     const forecastParameters = new URLSearchParams(commonParameters);
     forecastParameters.set("days", "5");
     forecastParameters.set("pageSize", "5");
@@ -368,8 +436,9 @@ export async function GET(request: Request) {
     );
 
     // Current conditions and the forecast are independent, so fetch them concurrently.
-    const [current, forecast] = await Promise.all([
+    const [current, hourly, forecast] = await Promise.all([
       fetchGoogleJson<GoogleCurrentConditions>(currentUrl),
+      fetchGoogleJson<GoogleHourlyForecast>(hourlyUrl),
       fetchGoogleJson<GoogleDailyForecast>(forecastUrl),
     ]);
 
@@ -408,6 +477,7 @@ export async function GET(request: Request) {
         ),
         uvIndex: rounded(numberOr(current.uvIndex)),
       },
+      hourlyForecast: buildHourlyForecast(hourly),
       forecast: buildForecast(forecast),
     };
 

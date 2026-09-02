@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <h1 id="privacy-title">
             Clear about <em>your data.</em>
           </h1>
-          <p className="privacy-updated">Last updated August 19, 2026</p>
+          <p className="privacy-updated">Last updated August 27, 2026</p>
         </section>
 
         <div className="privacy-layout">
@@ -84,9 +84,11 @@ export default function PrivacyPage() {
               </p>
               <p>
                 The Weather &amp; Maps API Lab processes city searches or map
-                coordinates selected by the visitor. It does not request the
-                browser’s precise location. Search and coordinate data is used
-                only to retrieve the requested map and weather information.
+                coordinates selected by the visitor. With permission, it also
+                requests the device’s current coordinates to provide local
+                weather. Location data is used only to retrieve the requested
+                map and weather information and is not stored in this
+                portfolio’s database.
               </p>
             </section>
 
