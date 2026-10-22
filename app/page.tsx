@@ -195,6 +195,20 @@ const projects = [
     demoAccess: true,
     caseStudySlug: "worksync",
   },
+  {
+    number: "14",
+    title: "Macro Play",
+    category: "Desktop automation",
+    status: "Desktop app",
+    description:
+      "A no-code Python desktop app that records mouse and keyboard actions, simplifies them into an editable timeline, and replays repetitive workflows. Numbered macro slots, global hotkeys, adjustable timing, window restoration, and portable JSON files keep automation easy to reuse.",
+    technologies: ["Python", "Tkinter", "pynput"],
+    href: "https://github.com/jneberhard/macro-play/releases/latest",
+    repositoryHref: "https://github.com/jneberhard/macro-play",
+    favicon: "/project-icons/macro-play.svg",
+    featured: false,
+    caseStudySlug: null,
+  },
 ];
 
 // Skills are numbered from their array position when rendered in the About section.
@@ -298,7 +312,7 @@ export default function Home() {
         <section className="work shell" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Selected Works</h2>
-            <span className="count">13 projects / Full-stack &amp; beyond</span>
+            <span className="count">{projects.length} projects / Full-stack &amp; beyond</span>
           </div>
           <div className="projects">
             {/* Every project shares the same accessible card structure. Optional
