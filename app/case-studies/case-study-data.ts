@@ -65,11 +65,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "kinledger",
     number: "02",
-    title: "KinLedger",
+    title: "Family Loan Ledger",
     category: "Secure family-loan ledger",
     summary:
       "A role-based ledger that makes family advances, repayments, interest, and history transparent without sacrificing administrative control.",
-    liveHref: "https://family-loan.vercel.app/",
+    liveHref: "https://familyloanledger.com/",
     repositoryHref: "https://github.com/jneberhard/family-loan",
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "CSV"],
     challenge:
