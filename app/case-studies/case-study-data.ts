@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "weather-maps-api",
-    number: "05",
+    number: "06",
     title: "Weather & Maps API Lab",
     category: "Secure external API integration",
     summary:
@@ -196,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "excel-combiner",
-    number: "06",
+    number: "07",
     title: "Excel Combiner",
     category: "Privacy-first spreadsheet automation",
     summary:
@@ -245,7 +245,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "worksync",
-    number: "13",
+    number: "14",
     title: "WorkSync",
     category: "Tenant-isolated operations workspace",
     summary:
@@ -287,7 +287,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "loanlens-data-analysis",
-    number: "11",
+    number: "12",
     title: "LoanLens Data Analysis",
     category: "Applied data analysis",
     summary:

@@ -70,6 +70,20 @@ const projects = [
   },
   {
     number: "05",
+    title: "Guess It",
+    category: "Multiplayer trivia game",
+    status: "Live site",
+    description:
+      "A browser guessing game spanning music, movies, literature, history, and sports. Play on one device or host code-based rooms for up to 40 players, with YouTube clips, text clues, flexible answer matching, automatic scoring, and shared leaderboards.",
+    technologies: ["JavaScript", "YouTube IFrame API", "Neon / PostgreSQL"],
+    href: "https://guess-it-live.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/named-that-tune",
+    favicon: "/project-icons/guess-it.svg",
+    featured: false,
+    caseStudySlug: null,
+  },
+  {
+    number: "06",
     title: "Weather & Maps API Lab",
     category: "API integration",
     status: "Interactive demo",
@@ -83,7 +97,7 @@ const projects = [
     caseStudySlug: "weather-maps-api",
   },
   {
-    number: "06",
+    number: "07",
     title: "Excel Combiner",
     category: "Spreadsheet automation",
     status: "Live site",
@@ -97,7 +111,7 @@ const projects = [
     caseStudySlug: "excel-combiner",
   },
   {
-    number: "07",
+    number: "08",
     title: "The Feud",
     category: "Team game",
     status: "Live site",
@@ -111,7 +125,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "08",
+    number: "09",
     title: "Snake Garden (Game)",
     category: "Interactive experience",
     status: "Live site",
@@ -125,7 +139,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "09",
+    number: "10",
     title: "Connect Four",
     category: ".NET game",
     status: "Live site",
@@ -139,7 +153,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "10",
+    number: "11",
     title: "Music Info US",
     category: "Music discovery",
     status: "Live site",
@@ -153,7 +167,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "11",
+    number: "12",
     title: "Data Analysis",
     category: "Python & data",
     status: "Live site",
@@ -167,7 +181,7 @@ const projects = [
     caseStudySlug: "loanlens-data-analysis",
   },
   {
-    number: "12",
+    number: "13",
     title: "Cloud Databases",
     category: "Cloud data catalog",
     status: "Live site",
@@ -181,7 +195,7 @@ const projects = [
     caseStudySlug: null,
   },
   {
-    number: "13",
+    number: "14",
     title: "WorkSync",
     category: "Team operations platform",
     status: "Live site",
@@ -196,7 +210,7 @@ const projects = [
     caseStudySlug: "worksync",
   },
   {
-    number: "14",
+    number: "15",
     title: "Macro Play",
     category: "Desktop automation",
     status: "Desktop app",
@@ -206,20 +220,6 @@ const projects = [
     href: "https://github.com/jneberhard/macro-play/releases/latest",
     repositoryHref: "https://github.com/jneberhard/macro-play",
     favicon: "/project-icons/macro-play.svg",
-    featured: false,
-    caseStudySlug: null,
-  },
-  {
-    number: "15",
-    title: "Guess It",
-    category: "Multiplayer trivia game",
-    status: "Live site",
-    description:
-      "A browser guessing game spanning music, movies, literature, history, and sports. Play on one device or host code-based rooms for up to 40 players, with YouTube clips, text clues, flexible answer matching, automatic scoring, and shared leaderboards.",
-    technologies: ["JavaScript", "YouTube IFrame API", "Neon / PostgreSQL"],
-    href: "https://guess-it-live.vercel.app/",
-    repositoryHref: "https://github.com/jneberhard/named-that-tune",
-    favicon: "/project-icons/guess-it.svg",
     featured: false,
     caseStudySlug: null,
   },
