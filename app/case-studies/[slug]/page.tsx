@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <p className="case-study-summary">{caseStudy.summary}</p>
             <div className="case-study-links">
               <a href={caseStudy.liveHref} target="_blank" rel="noreferrer">
-                Visit live site <span aria-hidden="true">↗</span>
+                {caseStudy.liveLabel ?? "Visit live site"} <span aria-hidden="true">↗</span>
               </a>
               <a href={caseStudy.repositoryHref} target="_blank" rel="noreferrer">
                 View repository <span aria-hidden="true">↗</span>

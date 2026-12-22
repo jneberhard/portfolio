@@ -84,7 +84,7 @@ export default function CaseStudiesPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Live project <span aria-hidden="true">↗</span>
+                  {caseStudy.liveLabel ?? "Live project"} <span aria-hidden="true">↗</span>
                 </a>
                 <a
                   href={caseStudy.repositoryHref}

@@ -122,7 +122,7 @@ const projects = [
     repositoryHref: "https://github.com/jneberhard/the-feud",
     favicon: "https://the-feud.vercel.app/icon.png?icon.110d926wanqnk.png",
     featured: true,
-    caseStudySlug: null,
+    caseStudySlug: "the-feud",
   },
   {
     number: "09",
@@ -221,7 +221,7 @@ const projects = [
     repositoryHref: "https://github.com/jneberhard/macro-play",
     favicon: "/project-icons/macro-play.svg",
     featured: false,
-    caseStudySlug: null,
+    caseStudySlug: "macro-play",
   },
   {
     number: "16",

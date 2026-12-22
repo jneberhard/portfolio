@@ -6,6 +6,7 @@ export type CaseStudy = {
   category: string;
   summary: string;
   liveHref: string;
+  liveLabel?: string;
   repositoryHref: string;
   technologies: string[];
   challenge: string;
@@ -20,6 +21,93 @@ export type CaseStudy = {
 // Case-study copy lives outside the page component so the layout stays reusable and
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "macro-play",
+    number: "15",
+    title: "Macro Play",
+    category: "No-code desktop automation",
+    summary:
+      "A Python desktop app that records everyday mouse and keyboard workflows, turns them into an editable timeline, and replays them through reusable macro slots and global hotkeys.",
+    liveHref: "https://github.com/jneberhard/macro-play/releases/latest",
+    liveLabel: "Download desktop app",
+    repositoryHref: "https://github.com/jneberhard/macro-play",
+    technologies: ["Python", "Tkinter", "pynput", "JSON", "PyInstaller"],
+    challenge:
+      "Repetitive desktop work often spans applications without an automation API. Recording every raw input event produces a noisy, difficult-to-edit script, while replaying coordinates against the wrong window can make a workflow unreliable. The app needed to make recording, correction, timing, reuse, and stopping playback understandable without requiring users to write code.",
+    approach:
+      "I separated input recording, the action model, playback, global hotkeys, and window handling into Python modules behind a Tkinter interface. Raw events become readable text actions and compact mouse moves between interactions. Each timeline action stores timing, enabled state, and action-specific data in a versioned JSON document. A threaded player handles replay while the interface provides progress, pause, stop, and editing controls.",
+    highlights: [
+      {
+        title: "From raw input to readable actions",
+        description:
+          "Captures clicks, drags, scrolling, typing, and special keys across the desktop. Consolidates dense mouse-coordinate recordings into editable moves and groups normal typing into readable Type text actions, while ignoring interactions with the recorder itself.",
+      },
+      {
+        title: "An editor for reusable workflows",
+        description:
+          "Numbered macro slots keep separate timelines and unsaved state. Users can add, duplicate, reorder, disable, or delete actions, bulk-edit timing, and preview recorded cursor targets. Versioned .macro.json files keep recordings portable and inspectable.",
+      },
+      {
+        title: "Controlled playback across applications",
+        description:
+          "Supports playback speed, pause and resume, repeat counts, looping, and a global emergency-stop shortcut. Window title, position, and size are recorded for restoration, and timing validation repairs invalid recorded waits when loading affected macros.",
+      },
+      {
+        title: "Desktop delivery and discoverability",
+        description:
+          "Global shortcuts launch selected or saved macros while other applications have focus, with duplicate assignments rejected. A searchable F1 manual explains the workflow, and PyInstaller build scripts package desktop applications on the target operating system.",
+      },
+    ],
+    outcomes: [
+      "Turns repeated desktop tasks into editable, reusable workflows without a scripting requirement.",
+      "Demonstrates event normalization, concurrent playback control, native input hooks, file-format design, and desktop packaging.",
+      "Provides a downloadable Windows release and source-based workflows for other supported desktop environments.",
+      "Makes practical limits explicit: playback sends real input, window matching depends on titles, global hooks require operating-system permissions, and packaged builds must be created on their target platform.",
+    ],
+  },
+  {
+    slug: "the-feud",
+    number: "08",
+    title: "The Feud",
+    category: "Host-controlled team survey game",
+    summary:
+      "A browser game that brings team setup, face-offs, answer reveals, strikes, steals, and scoring into one host-controlled experience, with six category packs and 60 rounds.",
+    liveHref: "https://the-feud.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/the-feud",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Audio API", "Vercel"],
+    challenge:
+      "Hosting a survey-style team game means tracking more than visible answers. Face-offs determine control, wrong guesses produce strikes, the other team can steal, and the host must award the board total exactly once. The interface needed to keep that sequence clear while supporting flexible answers, editable teams, a countdown, and game-show feedback.",
+    approach:
+      "I modeled face-off, play, steal, and completion as explicit React game phases with TypeScript types. Revealed answers, banked points, incorrect guesses, strikes, and team totals are tracked separately so the display reflects the rules. Category data lives in a separate typed module, and the host controls the shared browser session from setup through the final score.",
+    highlights: [
+      {
+        title: "A structured game loop",
+        description:
+          "Moves teams through face-offs, active play, three-strike transitions, steal attempts, and round completion. A phase check and awarded flag prevent the host from banking the same round twice, while the board total is derived from banked answers.",
+      },
+      {
+        title: "Flexible answer handling",
+        description:
+          "Normalizes case, accents, punctuation, and spacing before comparing guesses. Phrase matching and filtered, lightly stemmed tokens accept common answer variations, while already-revealed matches are distinguished from new answers and incorrect guesses remain visible for review.",
+      },
+      {
+        title: "Fast setup and reusable content",
+        description:
+          "Accepts a player roster, randomly distributes players between two teams, and allows custom team names. Six typed category packs cover work, family, kids, food, Hollywood, and music, each with ten rounds and explicit answer point values.",
+      },
+      {
+        title: "Feedback designed for the host",
+        description:
+          "Combines visible control indicators, team rosters, answer reveals, and a 15-second answer timer. Browser-generated buzzer, bell, and timer sounds add feedback without separate audio assets, and the host can disable sound.",
+      },
+    ],
+    outcomes: [
+      "Consolidates team setup, round progression, answer handling, and scorekeeping into a shared browser experience.",
+      "Demonstrates typed React state modeling, derived scoring, reusable content data, timer lifecycle management, and synthesized browser audio.",
+      "Supports repeat play through shuffled rounds and six distinct category packs.",
+      "Keeps scope clear: this is a host-controlled shared-screen game, with gameplay state held in the browser rather than persistent online rooms.",
+    ],
+  },
   {
     slug: "tour-of-utah",
     number: "17",
