@@ -21,6 +21,49 @@ export type CaseStudy = {
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "guess-it-live",
+    number: "05",
+    title: "Guess It Live",
+    category: "Multiplayer trivia & media experience",
+    summary:
+      "A browser guessing game that brings music, film, literature, history, sports, and geography into host-led rooms, with individual answers, automatic scoring, and a leaderboard that carries across games.",
+    liveHref: "https://guess-it-live.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/named-that-tune",
+    technologies: ["JavaScript / ES Modules", "YouTube IFrame API", "Vercel Functions", "Neon / PostgreSQL", "HTML / CSS"],
+    challenge:
+      "A group trivia game needs more than a question bank. The host must control playback and pacing while players submit answers on their own devices, rounds end consistently, and scores survive replays. Embedded videos also introduce unavailable clips and browser autoplay restrictions, while strict spelling checks can penalize players who know the answer.",
+    approach:
+      "I separated the browser game, category catalogs, and multiplayer interface into JavaScript modules. Single-device games work without a database; online rooms use a Vercel API function and Neon PostgreSQL. The host handles shared media while players receive focused answer screens. Room codes and join links connect participants, browser-saved host access supports returning to a room, and shared room state coordinates guesses, answer locks, round progression, and cumulative scores.",
+    highlights: [
+      {
+        title: "One host, individual players",
+        description:
+          "Supports code-based rooms configured for up to 40 players, with separate host and player views. Players submit their own guesses without loading the host's YouTube player. Rooms expire after 24 hours, and the host can return using access saved in the same browser.",
+      },
+      {
+        title: "Coordinated rounds and replay",
+        description:
+          "Combines answer locking, playback completion, and timers to advance rounds. Multiplayer autoplay saves guesses as players type. Replays keep the same room code and returning players, while the leaderboard accumulates points across games and preserves the latest game's score.",
+      },
+      {
+        title: "Flexible, explainable scoring",
+        description:
+          "Normalizes case, spacing, punctuation, and accents before applying character-similarity matching to text answers. Numeric years require an exact match. Each round offers two points, skipped clips do not count against players, and single-device results allow the host to credit valid answer variations.",
+      },
+      {
+        title: "Media with practical fallbacks",
+        description:
+          "Offers timed clips, full-song playback, and autoplay through YouTube. Text clues allow music and movie rounds without video; quotes and other trivia use text prompts. Unavailable songs are skipped in autoplay, and manual playback or a timestamped YouTube link helps the host recover from playback restrictions.",
+      },
+    ],
+    outcomes: [
+      "Supports both one-device play and multi-device group games through the same browser-based product.",
+      "Connects media events, answer submission, scoring rules, room persistence, and repeat play into a complete game loop.",
+      "Demonstrates external media integration, serverless persistence, asynchronous interface coordination, and modular content design.",
+      "Makes deployment tradeoffs explicit: online rooms require the database, host recovery depends on browser-saved access, and YouTube playback remains subject to provider availability and browser policies.",
+    ],
+  },
+  {
     slug: "stock-and-simmer",
     number: "16",
     title: "Stock & Simmer",
