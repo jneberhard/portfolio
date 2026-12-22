@@ -237,6 +237,20 @@ const projects = [
     featured: false,
     caseStudySlug: "stock-and-simmer",
   },
+  {
+    number: "17",
+    title: "Tour of Utah",
+    category: "Interactive road-trip board game",
+    status: "Live site",
+    description:
+      "A Utah road-trip game for one to eight human and computer drivers. Explore a connected road network, visit destinations, answer trivia, and navigate construction and scenario cards. Includes 80 destination cards, 479 questions, local play, and persistent online rooms.",
+    technologies: ["React / TypeScript", "Vinext / Vite", "Neon / Drizzle"],
+    href: "https://road-trip-eta-two.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/road-trip",
+    favicon: "/project-icons/tour-of-utah.svg",
+    featured: false,
+    caseStudySlug: "tour-of-utah",
+  },
 ];
 
 // Skills are numbered from their array position when rendered in the About section.

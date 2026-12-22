@@ -21,6 +21,49 @@ export type CaseStudy = {
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "tour-of-utah",
+    number: "17",
+    title: "Tour of Utah",
+    category: "Turn-based road-trip strategy game",
+    summary:
+      "A digital Utah board game that combines route planning, destination trivia, construction obstacles, and scenario cards for one to eight human and computer drivers, with local play and persistent online rooms.",
+    liveHref: "https://road-trip-eta-two.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/road-trip",
+    technologies: ["React", "TypeScript", "Vinext / Vite", "Nitro / Vercel", "Drizzle ORM", "Neon / PostgreSQL"],
+    challenge:
+      "Turning a physical road-trip game into a browser experience meant translating movement rules, road categories, destination cards, trivia, and construction into consistent game state. The board needed to remain understandable as a connected map, computer drivers needed to complete trips, and online players needed to share progress without exposing each other's private cards or overwriting a newer turn.",
+    approach:
+      "I separated the TypeScript rules engine from the React interface and modeled the board as connected spaces and road edges. Explicit game phases govern rolling, movement, destination choices, card effects, trivia, and winning. Local games run without a database; online games persist room state through Drizzle and Neon PostgreSQL. Server actions check player identity, turn ownership, and state revisions, then return a player-specific view of the game. Vinext and Vite build the application, with Nitro producing Vercel deployment output.",
+    highlights: [
+      {
+        title: "A playable road network",
+        description:
+          "Uses bundled road geometry and connected travel spaces to turn Utah destinations into a strategic board. Road categories, movement costs, intersections, and construction affect valid moves. The map is deliberately schematic for gameplay rather than turn-by-turn navigation.",
+      },
+      {
+        title: "Rules and computer opponents",
+        description:
+          "Keeps movement, road changes, scenario cards, construction, and destination progress in a reusable rules engine. Supports up to eight drivers in mixed human and computer games, with tests covering map connectivity, player combinations, winning, and complete computer-played games.",
+      },
+      {
+        title: "Persistent, player-specific rooms",
+        description:
+          "Uses six-character room codes and player tokens to connect online drivers. The server enforces turn and host permissions, rejects stale revisions, and filters private hands and pending choices before returning game state to each player.",
+      },
+      {
+        title: "A complete destination experience",
+        description:
+          "Brings 80 destination cards and 479 questions into the game alongside a printable rule book and a password-protected shared map-label editor. Trivia responses are judged by the group because the supplied destination questions do not include an answer key.",
+      },
+    ],
+    outcomes: [
+      "Translates a physical game's cards, routes, obstacles, and turn sequence into an interactive browser experience.",
+      "Supports database-free local play and persistent online rooms through a shared TypeScript rules model.",
+      "Demonstrates graph-based game modeling, computer opponents, server-side action validation, private player views, and deployment beyond a standard Next.js build.",
+      "Keeps product limits explicit: the board is for gameplay, trivia is group-judged, and online rooms require the configured database.",
+    ],
+  },
+  {
     slug: "guess-it-live",
     number: "05",
     title: "Guess It Live",
