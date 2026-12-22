@@ -223,6 +223,20 @@ const projects = [
     featured: false,
     caseStudySlug: null,
   },
+  {
+    number: "16",
+    title: "Stock & Simmer",
+    category: "Pantry & meal planning",
+    status: "Live site",
+    description:
+      "A full-stack kitchen app that connects pantry inventory, recipes, meal plans, and shopping lists. Quantity conversions calculate missing ingredients, cooking logs update stock, and private accounts sync kitchen data across devices with explicit conflict handling.",
+    technologies: ["Next.js", "Prisma / PostgreSQL", "Better Auth"],
+    href: "https://shopping-pantry.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/shopping-pantry",
+    favicon: "/project-icons/stock-and-simmer.svg",
+    featured: false,
+    caseStudySlug: "stock-and-simmer",
+  },
 ];
 
 // Skills are numbered from their array position when rendered in the About section.

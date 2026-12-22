@@ -21,6 +21,49 @@ export type CaseStudy = {
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "stock-and-simmer",
+    number: "16",
+    title: "Stock & Simmer",
+    category: "Connected pantry & meal planning",
+    summary:
+      "A full-stack kitchen app that turns what is on hand into meal ideas, weekly plans, and shopping lists, with private accounts and kitchen data synced across devices.",
+    liveHref: "https://shopping-pantry.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/shopping-pantry",
+    technologies: ["Next.js", "TypeScript", "Prisma 7", "PostgreSQL / Neon", "Better Auth", "Vercel"],
+    challenge:
+      "Pantry inventory, recipes, and grocery lists are often managed separately, making it easy to buy ingredients twice or lose track of what a meal actually uses. The Shopping Pantry project needed to connect these workflows while handling different measurement units, partial packages, cooking corrections, private account data, and edits made on multiple devices.",
+    approach:
+      "I connected pantry records, recipe ingredients, meal plans, shopping extras, and cooking history through a relational Prisma and PostgreSQL model. Ingredient calculations compare compatible units and account for package sizes before determining what is missing. Better Auth establishes the account on the server, while local-first edits sync through validated transactions and optimistic revision checks. Independent record edits merge; competing changes to the same record require an explicit choice.",
+    highlights: [
+      {
+        title: "Quantity-aware shopping",
+        description:
+          "Calculates missing ingredients from meal plans and pantry stock, converts compatible weight and volume units, and uses optional package sizes without guessing how much an unspecified can or bag contains. Shopping items are grouped by grocery aisle.",
+      },
+      {
+        title: "Cooking that updates stock",
+        description:
+          "Scheduling a meal leaves inventory unchanged. Confirming a cooked meal records actual ingredient use and deductions; corrections recalculate the effect, and undo restores the deducted quantities. Recipe suggestions prioritize ingredients marked Use soon and skip expired stock.",
+      },
+      {
+        title: "Private accounts and resilient sync",
+        description:
+          "Verifies sessions server-side and derives kitchen ownership from the authenticated account. Separate browser caches, atomic saves, revision checks, retryable offline edits, and explicit conflict resolution protect kitchen data across devices.",
+      },
+      {
+        title: "Practical kitchen integrations",
+        description:
+          "Supports camera or manual barcode entry with product details remembered within the kitchen. Revocable, read-only calendar subscription links publish planned meals to Google or Apple Calendar while excluding pantry inventory and private notes.",
+      },
+    ],
+    outcomes: [
+      "Connects inventory, recipes, planning, shopping, and cooking history in one responsive application.",
+      "Makes ingredient availability and shopping needs explicit through unit-aware calculations and reversible stock updates.",
+      "Demonstrates relational domain modeling, server-side authorization, transaction-based persistence, and conflict-aware synchronization.",
+      "Keeps the current scope clear: each account owns one private kitchen, and offline edits retry while the app is open; a fresh offline launch and household invitations are future work.",
+    ],
+  },
+  {
     slug: "royalty-ops",
     number: "01",
     title: "Royalty Ops",
