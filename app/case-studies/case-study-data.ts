@@ -22,6 +22,49 @@ export type CaseStudy = {
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "music-info-us",
+    number: "11",
+    title: "Music Info US",
+    category: "Music discovery & API integration",
+    summary:
+      "A responsive music discovery application that connects artist and song search, US iTunes charts, genre browsing, and catalog detail pages through a shared music API.",
+    liveHref: "https://musicinfous.netlify.app/",
+    repositoryHref: "https://github.com/jneberhard/musicinfous",
+    technologies: ["JavaScript / ES Modules", "Vite", "iTunes Search API", "Netlify Functions", "HTML / CSS"],
+    challenge:
+      "Music discovery needs consistent navigation between charts, search results, artists, and songs, even when upstream services return different data formats or become unavailable. The project also needed to recover from a former provider's subscription restriction and explain what its replacement catalog could reliably supply.",
+    approach:
+      "I organized the interface into page-specific JavaScript modules backed by a shared music data layer. iTunes search, lookup, and US song-chart responses are normalized into common artist and song objects. A Netlify Function exposes a fixed set of validated operations through /api/music, with the same handler used during local Vite development. The current discovery workflow requires no API key or subscription.",
+    highlights: [
+      {
+        title: "Connected discovery paths",
+        description:
+          "Links song and artist searches with US top-song lists and genre charts. Catalog IDs travel in detail-page URLs, while song lookups can fall back to title and artist matching. Artist pages show popular catalog songs with duplicate entries filtered out.",
+      },
+      {
+        title: "A focused serverless API",
+        description:
+          "Allows only GET requests and known chart, search, and lookup operations. Validates IDs and genres, bounds result counts and query length, and constructs requests against a fixed upstream. Successful responses include browser and shared-cache directives.",
+      },
+      {
+        title: "Resilient data loading",
+        description:
+          "Shares identical requests while they are in flight, applies timeouts and a retry, and clears completed requests so later attempts can run. Detail pages provide loading, missing-result, and failure messages. Automated source-project tests cover upstream failures, proxy validation, chart parsing, and catalog lookups.",
+      },
+      {
+        title: "Clear catalog context",
+        description:
+          "Song pages combine artwork, album, duration, genre, and catalog release date with links to Apple Music, YouTube search, Genius, and Wikipedia. The interface explains that catalog dates may differ from original releases; chart artists are derived from distinct artists appearing in the top songs.",
+      },
+    ],
+    outcomes: [
+      "Connects search, charts, genre exploration, and catalog details in a responsive browser experience.",
+      "Replaces unavailable provider dependencies with a music discovery workflow that requires no API credentials.",
+      "Demonstrates modular JavaScript, response normalization, validated serverless requests, request coordination, and graceful failure handling.",
+      "Keeps data and hosting limits explicit: artist lists reflect song-chart appearances, catalog dates describe specific editions, and production music requests require the Netlify Function alongside the static build.",
+    ],
+  },
+  {
     slug: "macro-play",
     number: "15",
     title: "Macro Play",

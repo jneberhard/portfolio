@@ -484,8 +484,28 @@ h2 {
 
 .project-meta {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+.project-status {
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  background: var(--cobalt);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.project:hover .project-status,
+.project:focus-within .project-status {
+  background: var(--paper);
+  color: var(--cobalt);
 }
 
 .project-body {

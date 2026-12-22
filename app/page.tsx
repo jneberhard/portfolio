@@ -158,13 +158,13 @@ const projects = [
     category: "Music discovery",
     status: "Live site",
     description:
-      "A responsive Vite application that searches Spotify-powered artist and song data, organizes discovery by genre and top lists, and keeps API credentials server-side through a Netlify Function.",
-    technologies: ["JavaScript", "Spotify API", "Netlify Functions"],
+      "A responsive Vite application for artist and song discovery through iTunes search, US song charts, genre browsing, and linked catalog details, backed by a validated Netlify Function.",
+    technologies: ["JavaScript", "iTunes API", "Netlify Functions"],
     href: "https://musicinfous.netlify.app/",
     repositoryHref: "https://github.com/jneberhard/musicinfous",
     favicon: "https://musicinfous.netlify.app/assets/favicon-CCal0LGn.ico",
     featured: false,
-    caseStudySlug: null,
+    caseStudySlug: "music-info-us",
   },
   {
     number: "12",
@@ -375,7 +375,7 @@ export default function Home() {
                     <span>
                       {project.number} / {project.category}
                     </span>
-                    <span>{project.status}</span>
+                    <span className="project-status">{project.status}</span>
                   </div>
                   <div className="project-heading">
                     <div className="project-favicon" aria-hidden="true">
