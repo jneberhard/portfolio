@@ -22,6 +22,59 @@ export type CaseStudy = {
 // each slug has one source of truth for metadata, links, narrative, and outcomes.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "code-practice",
+    number: "18",
+    title: "CodePractice",
+    category: "Developer learning & coding practice",
+    summary:
+      "A browser-based interview practice lab with 366 original coding challenges in nine languages, automatic grading, daily exercises, achievement badges, and configurable timed assessments.",
+    liveHref: "https://code-practice-two.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/code-practice",
+    technologies: ["C# / .NET 10 WebAssembly", "JavaScript", "Web Workers", "Wandbox API", "Neon / PostgreSQL", "Vercel"],
+    challenge:
+      "I needed a way to keep my coding knowledge sharp, so I created CodePractice to help me practice problem-solving, strengthen my understanding of algorithms and data structures, and prepare for technical interviews. I wanted one place to explore programming languages and get immediate feedback rather than simply read solutions.",
+    approach:
+      "CodePractice brings practice problems, code editing, automated tests, and worked solutions into a single browser interface. A shared challenge catalog describes the same task across supported languages. C# compiles locally in a Web Worker using .NET WebAssembly; the other languages use a remote sandbox after consent. User accounts and a dedicated PostgreSQL database preserve practice results and support administrator-managed assessment workflows.",
+    highlights: [
+      {
+        title: "Nine programming languages",
+        description:
+          "Practice the same challenge in C#, C++, Python, JavaScript, TypeScript, Java, PHP, C, or Ruby. Starter code, method signatures, drafts, and reference solutions adapt to the selected language.",
+      },
+      {
+        title: "Feedback from real tests",
+        description:
+          "Run sample tests for immediate feedback, then submit against extended cases. Execution time limits and capped console output keep practice runs bounded; test results measure observed behavior rather than formally proving algorithmic complexity.",
+      },
+      {
+        title: "Practice with purpose",
+        description:
+          "Use difficulty and topic filters, hints, and worked solutions to reinforce technical concepts; timed practice sessions help build confidence before an interview.",
+      },
+      {
+        title: "Progress by language",
+        description:
+          "Separate drafts and results for each language let learners return to a partially solved problem or compare approaches without overwriting their work. Signed-in users can track completed challenges by language and earn ten achievement badges at progressive practice milestones.",
+      },
+      {
+        title: "Daily challenge calendar",
+        description:
+          "Assign a coding challenge to a particular calendar day, revisit scheduled exercises, and build a regular problem-solving habit.",
+      },
+      {
+        title: "Configurable assessments and account roles",
+        description:
+          "Test administrators choose the questions and number of exercises in timed assessments, then share recipient-bound invitation links and review saved results in their dashboard. A Super Admin role provides oversight of all accounts. Hints and worked solutions are hidden in assessment mode; scores reflect browser-graded practice tests, not proctored or tamper-resistant exams.",
+      },
+    ],
+    outcomes: [
+      "Creates a repeatable space for maintaining coding skills and practicing interview-style problems.",
+      "Supports learning across nine languages through shared challenges and language-specific tools.",
+      "Extends personal practice into configurable assessments with administrator-managed invitations and results.",
+      "Demonstrates browser-based compilation, asynchronous worker execution, remote sandbox integration, automated test feedback, account management, and database-backed progress.",
+    ],
+  },
+  {
     slug: "music-info-us",
     number: "11",
     title: "Music Info US",

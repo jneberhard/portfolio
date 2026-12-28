@@ -251,6 +251,20 @@ const projects = [
     featured: false,
     caseStudySlug: "tour-of-utah",
   },
+  {
+    number: "18",
+    title: "CodePractice",
+    category: "Developer learning & coding practice",
+    status: "Live site",
+    description:
+      "An interactive coding interview lab with 366 original challenges in nine programming languages, automatic test grading, daily challenges, achievement badges, saved results, and administrator-created timed assessments.",
+    technologies: ["C# / .NET WebAssembly", "JavaScript", "Neon / PostgreSQL"],
+    href: "https://code-practice-two.vercel.app/",
+    repositoryHref: "https://github.com/jneberhard/code-practice",
+    favicon: "/project-icons/code-practice.svg",
+    featured: true,
+    caseStudySlug: "code-practice",
+  },
 ];
 
 // Skills are numbered from their array position when rendered in the About section.
