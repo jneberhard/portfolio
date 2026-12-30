@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import { readBoundedJson, RequestBodyError } from "../../lib/bounded-json";
 
 // Validation and abuse-control limits are enforced again on the server; browser form
 // attributes improve usability but must never be treated as a security boundary.
@@ -139,25 +140,17 @@ export async function POST(request: Request) {
     return json({ error: "Unsupported request." }, 415);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > MAX_BODY_LENGTH) {
-    return json({ error: "Request is too large." }, 413);
-  }
-
   let body: Record<string, unknown>;
-
   try {
-    const rawBody = await request.text();
-    if (rawBody.length > MAX_BODY_LENGTH) {
-      return json({ error: "Request is too large." }, 413);
-    }
-
-    const parsed = JSON.parse(rawBody);
+    const parsed = await readBoundedJson(request, MAX_BODY_LENGTH);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return json({ error: "Invalid request." }, 400);
     }
     body = parsed as Record<string, unknown>;
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return json({ error: error.message }, error.status);
+    }
     return json({ error: "Invalid request." }, 400);
   }
 
