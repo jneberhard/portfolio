@@ -22,6 +22,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Apply the same defensive browser headers to pages, API responses, and static paths.
   async headers() {
     return [

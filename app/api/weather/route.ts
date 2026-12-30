@@ -163,7 +163,8 @@ function checkRateLimit(identifier: string) {
 function isTrustedRequest(request: Request) {
   // This endpoint is intended for the portfolio client, not general third-party use.
   return (
-    request.headers.get("sec-fetch-site") !== "cross-site" &&
+    !["cross-site", "same-site"].includes(request.headers.get("sec-fetch-site") || "") &&
+    (!request.headers.has("origin") || request.headers.get("origin") === new URL(request.url).origin) &&
     request.headers.get("x-requested-with") === "portfolio-weather-lab"
   );
 }
@@ -394,7 +395,8 @@ export async function GET(request: Request) {
 
   if (
     (requestUrl.searchParams.has("lat") && latitude === null) ||
-    (requestUrl.searchParams.has("lng") && longitude === null)
+    (requestUrl.searchParams.has("lng") && longitude === null) ||
+    ((latitude === null) !== (longitude === null))
   ) {
     return jsonError("Valid latitude and longitude values are required.", 400);
   }
@@ -483,15 +485,14 @@ export async function GET(request: Request) {
 
     return NextResponse.json(result, {
       headers: {
-        "Cache-Control": "public, s-maxage=600, stale-while-revalidate=300",
-        Vary: "x-requested-with",
+        // Precise location responses must not be stored in a public CDN cache.
+        "Cache-Control": "private, no-store",
+        Vary: "Origin, Sec-Fetch-Site, x-requested-with",
       },
     });
   } catch (error) {
-    console.error(
-      "Weather API request failed.",
-      error instanceof Error ? error.message : "Unknown error",
-    );
+    // Do not log upstream exceptions, which may contain keyed URLs.
+    console.error("Weather API request failed.");
 
     const message =
       error instanceof Error && error.message === "Location was not found"

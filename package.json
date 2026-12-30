@@ -9,10 +9,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ignore-pattern .next --ignore-pattern dist --ignore-pattern .trunk"
+    "lint": "eslint . --ignore-pattern .next --ignore-pattern dist --ignore-pattern .trunk",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -22,7 +23,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3"
   },
@@ -30,8 +31,18 @@
   "packageManager": "pnpm@10.33.4",
   "pnpm": {
     "overrides": {
-      "postcss": "8.5.23",
-      "sharp": "0.35.3"
+      "postcss": "8.5.35",
+      "sharp": "0.35.6",
+      "nanoid@3": "3.3.18",
+      "semver@6": "6.3.2",
+      "semver@7": "7.8.6",
+      "brace-expansion@1": "1.1.21",
+      "brace-expansion@5": "5.0.12",
+      "cross-spawn@7": "7.1.1",
+      "js-yaml@4": "4.3.2",
+      "minimatch@10": "11.0.25",
+      "source-map-js@1": "1.2.2",
+      "zod@4": "4.6.6"
     }
   }
 }
